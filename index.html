@@ -13,287 +13,232 @@
       --bg-main: #090e1a;
       --bg-sidebar: #0f1629;
       --bg-card: #131c31;
-      --bg-card-hover: #18233d;
       --bg-input: #0b1120;
       --border: #1f2d4a;
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --green: #10b981;
-      --green-dark: #059669;
-      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-bg: rgba(16, 185, 129, 0.15);
       --blue: #3b82f6;
       --blue-dark: #2563eb;
-      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-bg: rgba(59, 130, 246, 0.15);
       --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-bg: rgba(239, 68, 68, 0.16);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.16);
       --radius: 14px;
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.5;
-      min-height: 100vh;
+      background: var(--bg-main); color: var(--text-primary);
+      line-height: 1.5; min-height: 100vh;
     }
-    button, input, select, textarea { font-family: inherit; }
+    button, input, select { font-family: inherit; }
     .hidden { display: none !important; }
 
     /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 10px; font-size: 0.875rem; font-weight: 600;
-      cursor: pointer; border: 1px solid transparent; transition: all 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-green { background: var(--green); color: #042f2e; }
     .btn-green:hover { background: #34d399; }
-    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-blue { background: var(--blue); color: #fff; }
     .btn-blue:hover { background: var(--blue-dark); }
-    .btn-red-outline {
-      background: transparent; color: var(--red); border: 1px solid rgba(239, 68, 68, 0.55);
-    }
+    .btn-amber { background: var(--amber); color: #1c1917; }
+    .btn-amber:hover { background: #fbbf24; }
+    .btn-red-outline { background: transparent; color: var(--red); border-color: rgba(239, 68, 68, 0.55); }
     .btn-red-outline:hover { background: var(--red-bg); border-color: var(--red); }
-    .btn-ghost {
-      background: rgba(255,255,255,0.04); color: var(--text-secondary); border: 1px solid var(--border);
-    }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text-secondary); border-color: var(--border); }
     .btn-ghost:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
 
-    /* Inputs */
+    /* Forms */
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
     .form-control {
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
       padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; width: 100%;
-      transition: border-color 0.18s;
     }
     .form-control:focus { outline: none; border-color: var(--blue); }
 
-    /* Welcome Screen */
+    /* Welcome */
     .welcome-wrap {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 24px;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
       background: radial-gradient(circle at top right, rgba(59,130,246,0.12), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(16,185,129,0.12), transparent 45%),
-                  var(--bg-main);
+                  radial-gradient(circle at bottom left, rgba(16,185,129,0.12), transparent 45%), var(--bg-main);
     }
     .welcome-card {
       width: 100%; max-width: 500px; background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: 20px; padding: 34px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: var(--shadow);
     }
     .brand-logo {
-      width: 54px; height: 54px; border-radius: 14px;
+      width: 52px; height: 52px; border-radius: 14px;
       background: linear-gradient(135deg, var(--green), var(--blue));
-      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
       color: #06131f; font-weight: 800; font-size: 1.4rem;
     }
-    .welcome-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .welcome-desc { color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 24px; }
+    .welcome-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .welcome-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 22px; }
     .profile-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .profile-chip {
-      display: inline-flex; align-items: center; gap: 8px;
       background: var(--bg-input); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 999px; font-size: 0.84rem; color: var(--text-primary);
-      cursor: pointer; transition: all 0.15s;
+      padding: 7px 12px; border-radius: 999px; font-size: 0.84rem; color: var(--text-primary); cursor: pointer;
     }
     .profile-chip:hover { border-color: var(--green); background: var(--green-bg); }
     .storage-note {
-      margin-top: 20px; padding: 12px; border-radius: 10px;
+      margin-top: 18px; padding: 12px; border-radius: 10px;
       background: rgba(255,255,255,0.03); border: 1px solid var(--border);
       font-size: 0.78rem; color: var(--text-muted);
     }
 
-    /* App Layout */
+    /* Layout */
     .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 260px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      width: 255px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; padding: 20px 14px;
-      position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
-      transition: transform 0.25s ease;
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 40; transition: transform 0.25s ease;
     }
     .sidebar-brand {
-      display: flex; align-items: center; gap: 12px; padding: 4px 10px 18px;
+      display: flex; align-items: center; gap: 12px; padding: 4px 10px 16px;
       border-bottom: 1px solid var(--border); margin-bottom: 14px;
     }
     .sidebar-brand-icon {
       width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, var(--green), var(--blue));
-      display: flex; align-items: center; justify-content: center;
-      color: #06131f; font-weight: 800; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: #06131f; font-weight: 800;
     }
-    .sidebar-brand-text { font-weight: 700; font-size: 0.95rem; line-height: 1.25; }
     .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
     .nav-item {
-      display: flex; align-items: center; gap: 11px; padding: 10px 12px;
-      border-radius: 10px; color: var(--text-secondary); background: transparent;
-      border: none; width: 100%; text-align: left; font-size: 0.88rem; font-weight: 500;
-      cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
+      color: var(--text-secondary); background: transparent; border: none; width: 100%;
+      text-align: left; font-size: 0.88rem; font-weight: 500; cursor: pointer;
     }
     .nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text-primary); }
-    .nav-item.active {
-      background: var(--blue-bg); color: #93c5fd; font-weight: 600;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-    }
+    .nav-item.active { background: var(--blue-bg); color: #93c5fd; font-weight: 600; border: 1px solid rgba(59,130,246,0.3); }
     .sidebar-footer {
-      border-top: 1px solid var(--border); padding-top: 14px; margin-top: 10px;
+      border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px;
       display: flex; flex-direction: column; gap: 8px;
     }
-    .main-area {
-      flex: 1; margin-left: 260px; display: flex; flex-direction: column; min-width: 0;
-    }
+    .main-area { flex: 1; margin-left: 255px; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
-      height: 64px; background: rgba(15, 22, 41, 0.85); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 64px; background: rgba(15, 22, 41, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       position: sticky; top: 0; z-index: 30;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
     .mobile-menu-btn {
       display: none; background: var(--bg-card); border: 1px solid var(--border);
       color: var(--text-primary); padding: 8px 10px; border-radius: 8px; cursor: pointer;
     }
-    .page-title { font-size: 1.15rem; font-weight: 700; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    .page-title { font-size: 1.12rem; font-weight: 700; }
+    .status-pill, .alert-bell-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; font-size: 0.77rem; font-weight: 600;
       background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .alert-bell-btn { color: var(--text-primary); cursor: pointer; }
+    .alert-bell-btn.has-danger { border-color: var(--red); background: var(--red-bg); color: #fecaca; }
+    .alert-count-badge {
+      background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 800;
+      min-width: 18px; height: 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
     .dot.online { background: var(--green); }
-
-    .content-container { padding: 24px; max-width: 1320px; width: 100%; margin: 0 auto; }
+    .content-container { padding: 22px; max-width: 1320px; width: 100%; margin: 0 auto; }
 
     /* Cards & Grids */
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      border-radius: var(--radius); padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
     }
     .card-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
     }
-    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
-    .card-sub { font-size: 0.8rem; color: var(--text-secondary); }
+    .card-title { font-size: 0.98rem; font-weight: 700; }
+    .card-sub { font-size: 0.79rem; color: var(--text-secondary); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; }
+    .kpi-label { font-size: 0.77rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 5px; }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; }
+    .kpi-hint { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px;
-    }
-    .kpi-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px;
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 6px; }
-    .kpi-val { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
-
-    /* Badges */
-    .badge {
-      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em;
-    }
+    /* Badges & Progress */
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
     .badge-green { background: var(--green-bg); color: var(--green); }
     .badge-red { background: var(--red-bg); color: var(--red); }
     .badge-amber { background: var(--amber-bg); color: var(--amber); }
     .badge-blue { background: var(--blue-bg); color: #60a5fa; }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%; height: 10px; background: var(--bg-input);
-      border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
-    }
+    .progress-track { width: 100%; height: 10px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
     .progress-fill { height: 100%; background: var(--green); transition: width 0.3s ease; }
     .progress-fill.amber { background: var(--amber); }
     .progress-fill.red { background: var(--red); }
 
     /* Table */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th {
-      text-align: left; padding: 11px 12px; color: var(--text-secondary);
-      font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);
+      text-align: left; padding: 10px 12px; color: var(--text-secondary); font-weight: 600;
+      font-size: 0.76rem; text-transform: uppercase; border-bottom: 1px solid var(--border);
     }
-    td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
 
     /* Alerts */
     .alert-box {
-      padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
-      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; font-size: 0.875rem;
+      padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 0.86rem;
     }
-    .alert-red { background: var(--red-bg); border-color: rgba(239,68,68,0.4); color: #fecaca; }
-    .alert-amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.4); color: #fde68a; }
-    .alert-green { background: var(--green-bg); border-color: rgba(16,185,129,0.4); color: #a7f3d0; }
-    .alert-blue { background: var(--blue-bg); border-color: rgba(59,130,246,0.4); color: #bfdbfe; }
+    .alert-red { background: var(--red-bg); border-color: rgba(239,68,68,0.5); color: #fecaca; }
+    .alert-amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.5); color: #fde68a; }
+    .alert-green { background: var(--green-bg); border-color: rgba(16,185,129,0.45); color: #a7f3d0; }
+    .alert-blue { background: var(--blue-bg); border-color: rgba(59,130,246,0.45); color: #bfdbfe; }
 
-    /* Calendar */
+    /* Calendar & Achievements */
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-    .cal-head {
-      text-align: center; font-size: 0.76rem; font-weight: 700;
-      color: var(--text-secondary); padding: 6px 0;
-    }
+    .cal-head { text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); padding: 5px 0; }
     .cal-cell {
-      min-height: 76px; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px; cursor: pointer; display: flex;
-      flex-direction: column; justify-content: space-between; transition: all 0.15s;
+      min-height: 72px; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .cal-cell:hover { border-color: var(--blue); }
-    .cal-cell.has-exp { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.06); }
+    .cal-cell.has-exp { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
     .cal-cell.selected { border: 2px solid var(--blue); background: var(--blue-bg); }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day-num { font-size: 0.82rem; font-weight: 700; }
-    .cal-amt { font-size: 0.72rem; font-weight: 700; color: var(--green); }
-
-    /* Achievements */
-    .ach-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; display: flex; gap: 14px; align-items: flex-start;
-    }
-    .ach-card.locked { opacity: 0.55; filter: grayscale(0.8); }
+    .cal-day-num { font-size: 0.8rem; font-weight: 700; }
+    .cal-amt { font-size: 0.7rem; font-weight: 700; color: var(--green); }
+    .ach-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; gap: 12px; }
+    .ach-card.locked { opacity: 0.52; filter: grayscale(0.8); }
     .ach-icon {
-      width: 44px; height: 44px; border-radius: 12px; display: flex;
-      align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
-      background: var(--green-bg); border: 1px solid rgba(16,185,129,0.4);
+      width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0; background: var(--green-bg); border: 1px solid rgba(16,185,129,0.4);
     }
-    .ach-card.locked .ach-icon { background: var(--bg-input); border-color: var(--border); }
+    .chart-box { position: relative; height: 240px; width: 100%; }
 
-    /* Chart Canvas */
-    .chart-box { position: relative; height: 250px; width: 100%; }
-
-    /* Modal */
+    /* Modal & Toast */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; width: 100%; max-width: 440px;
-      box-shadow: var(--shadow);
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; box-shadow: var(--shadow);
     }
-
-    /* Toast */
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: #1e293b;
-      border: 1px solid var(--blue); color: var(--text-primary);
-      padding: 12px 18px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
-      box-shadow: var(--shadow); z-index: 80;
+      position: fixed; bottom: 20px; right: 20px; background: #1e293b; border: 1px solid var(--blue);
+      color: var(--text-primary); padding: 12px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: var(--shadow); z-index: 80; max-width: 350px;
     }
+    .toast.toast-alert { background: #3b1116; border-color: var(--red); color: #fecaca; }
 
-    /* Responsive */
-    @media (max-width: 1100px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 860px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
@@ -302,10 +247,7 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 500px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .content-container { padding: 14px; }
-    }
+    @media (max-width: 500px) { .kpi-grid { grid-template-columns: 1fr; } .content-container { padding: 14px; } }
   </style>
 </head>
 <body>
@@ -315,38 +257,31 @@
     <div class="welcome-card">
       <div class="brand-logo">₹</div>
       <h1 class="welcome-title">Student Expense Leak Detector</h1>
-      <p class="welcome-desc">
-        Track daily campus spending, monitor your monthly budget, detect unnecessary expense leaks, and manage personal savings goals—no signup or password required.
-      </p>
-
+      <p class="welcome-desc">Track daily spending, set monthly & weekly budgets, detect expense leaks, and manage personal savings goals.</p>
       <form id="welcome-form" class="form-group">
         <label class="form-label" for="student-name-input">Student Name</label>
         <div style="display:flex; gap:10px;">
-          <input id="student-name-input" class="form-control" type="text" placeholder="Enter your name (e.g., Bhargavi)" required />
+          <input id="student-name-input" class="form-control" type="text" placeholder="Enter your name" required />
           <button type="submit" class="btn btn-green">Start</button>
         </div>
       </form>
-
-      <div id="existing-profiles-wrap" class="hidden" style="margin-top:20px;">
-        <div class="form-label">Or continue with an existing local profile:</div>
+      <div id="existing-profiles-wrap" class="hidden" style="margin-top:18px;">
+        <div class="form-label">Or continue with an existing profile:</div>
         <div id="welcome-profile-chips" class="profile-chip-list"></div>
       </div>
-
       <div class="storage-note">
-        <strong>Storage & Backend Info:</strong> Name-only profiles are stored locally in your browser (<code>localStorage</code>) and optionally synced to your local C REST API server (<code>http://localhost:8080</code>). They are not password-protected cloud accounts.
+        Saved locally in your browser (<code>localStorage</code>) and synced to your C REST API server (<code>http://localhost:8080</code>) when running.
       </div>
     </div>
   </section>
 
   <!-- MAIN APP -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Sidebar -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
         <div class="sidebar-brand-icon">₹</div>
-        <div class="sidebar-brand-text">Expense Leak<br><span style="color:var(--green); font-size:0.8rem;">Student Edition</span></div>
+        <div style="font-weight:700; font-size:0.95rem; line-height:1.25;">Expense Leak<br><span style="color:var(--green); font-size:0.78rem;">Student Edition</span></div>
       </div>
-
       <nav class="nav-list" id="nav-list">
         <button class="nav-item active" data-tab="dashboard">📊 Dashboard</button>
         <button class="nav-item" data-tab="tracker">🧾 Expense Tracker</button>
@@ -358,7 +293,6 @@
         <button class="nav-item" data-tab="reports">📈 Reports</button>
         <button class="nav-item" data-tab="settings">⚙️ Settings</button>
       </nav>
-
       <div class="sidebar-footer">
         <div style="font-size:0.78rem; color:var(--text-secondary); padding:0 6px;">
           Active Student: <strong id="sidebar-user-name" style="color:var(--text-primary);"></strong>
@@ -367,7 +301,6 @@
       </div>
     </aside>
 
-    <!-- Main Area -->
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
@@ -375,7 +308,10 @@
           <h2 id="topbar-title" class="page-title">Dashboard</h2>
         </div>
         <div class="topbar-right">
-          <span class="status-pill" id="backend-pill">
+          <button id="alerts-bell-btn" class="alert-bell-btn" onclick="openAlertsModal()">
+            🔔 Alerts <span id="alerts-count-badge" class="alert-count-badge hidden">0</span>
+          </button>
+          <span class="status-pill">
             <span class="dot" id="backend-dot"></span>
             <span id="backend-label">Local Storage Mode</span>
           </span>
@@ -386,21 +322,26 @@
 
         <!-- 1. DASHBOARD -->
         <section id="tab-dashboard" class="tab-section">
+          <div id="dash-top-alerts"></div>
+
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-label">Total Budget</div>
+              <div class="kpi-label">Total / Monthly Budget</div>
               <div class="kpi-val" id="dash-budget">₹0</div>
-              <div class="kpi-hint"><button class="btn btn-blue btn-sm" style="margin-top:6px;" onclick="openBudgetModal()">Set / Edit Budget</button></div>
+              <div class="kpi-hint" id="dash-weekly-hint">Weekly Budget: Not set</div>
+              <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-blue btn-sm" onclick="openBudgetModal()">Set / Reset Budget</button>
+              </div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Total Expenses</div>
               <div class="kpi-val" id="dash-spent" style="color:#f87171;">₹0</div>
-              <div class="kpi-hint" id="dash-exp-count">0 transactions recorded</div>
+              <div class="kpi-hint" id="dash-exp-count">0 transactions</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Remaining Balance</div>
               <div class="kpi-val" id="dash-remaining" style="color:var(--green);">₹0</div>
-              <div class="kpi-hint" id="dash-pct-used">0% of budget used</div>
+              <div class="kpi-hint" id="dash-pct-used">0% used</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Spending Leak Score</div>
@@ -410,21 +351,30 @@
             <div class="kpi-card">
               <div class="kpi-label">Spending Status</div>
               <div style="margin-top:6px;" id="dash-status-badge"><span class="badge badge-green">NORMAL</span></div>
-              <div class="kpi-hint" id="dash-status-desc" style="margin-top:8px;">Within comfortable range</div>
+              <div class="kpi-hint" id="dash-status-desc" style="margin-top:8px;">Within budget range</div>
             </div>
           </div>
 
-          <!-- Budget Bar -->
-          <div class="card" style="margin-bottom:20px;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Budget Utilization</div>
-                <div class="card-sub" id="budget-bar-sub">Set your budget to monitor spending limits</div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Total / Monthly Budget Progress</div>
+                  <div class="card-sub" id="budget-bar-sub">Set your budget to track limits</div>
+                </div>
+                <button class="btn btn-blue btn-sm" onclick="openBudgetModal()">Edit / Reset</button>
               </div>
-              <button class="btn btn-blue btn-sm" onclick="openBudgetModal()">Edit Budget</button>
+              <div class="progress-track"><div id="dash-budget-bar" class="progress-fill" style="width:0%;"></div></div>
             </div>
-            <div class="progress-track">
-              <div id="dash-budget-bar" class="progress-fill" style="width:0%;"></div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Weekly Budget Progress (Last 7 Days)</div>
+                  <div class="card-sub" id="weekly-bar-sub">Set a weekly budget to track 7-day limits</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="openBudgetModal()">Set Weekly</button>
+              </div>
+              <div class="progress-track"><div id="dash-weekly-bar" class="progress-fill" style="width:0%;"></div></div>
             </div>
           </div>
 
@@ -441,7 +391,7 @@
 
           <div class="grid-2">
             <div class="card">
-              <div class="card-header"><div class="card-title">Smart Alerts & Spending Insights</div></div>
+              <div class="card-header"><div class="card-title">Smart Alerts & Insights</div></div>
               <div id="dash-alerts-list"></div>
             </div>
             <div class="card">
@@ -460,9 +410,7 @@
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>Name</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th></tr>
-                </thead>
+                <thead><tr><th>Name</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
                 <tbody id="dash-recent-tbody"></tbody>
               </table>
             </div>
@@ -471,7 +419,7 @@
 
         <!-- 2. EXPENSE TRACKER -->
         <section id="tab-tracker" class="tab-section hidden">
-          <div class="card" style="margin-bottom:20px;">
+          <div class="card" style="margin-bottom:18px;">
             <div class="card-header">
               <div class="card-title" id="expense-form-title">Add New Expense</div>
               <button id="cancel-edit-btn" class="btn btn-ghost btn-sm hidden" onclick="resetExpenseForm()">Cancel Edit</button>
@@ -479,16 +427,16 @@
             <form id="expense-form" class="grid-3" style="margin-bottom:0;">
               <input type="hidden" id="exp-id" />
               <div class="form-group">
-                <label class="form-label" for="exp-name">Expense Name / Description *</label>
-                <input id="exp-name" class="form-control" type="text" placeholder="e.g., Campus Canteen Samosa" required />
+                <label class="form-label" for="exp-name">Expense Name *</label>
+                <input id="exp-name" class="form-control" type="text" placeholder="e.g., Campus Canteen" required />
               </div>
               <div class="form-group">
                 <label class="form-label" for="exp-amount">Amount (₹) *</label>
-                <input id="exp-amount" class="form-control" type="number" step="0.01" min="0.01" placeholder="e.g., 45" required />
+                <input id="exp-amount" class="form-control" type="number" step="0.01" min="0.01" placeholder="e.g., 50" required />
               </div>
               <div class="form-group">
                 <label class="form-label" for="exp-category">Category *</label>
-                <select id="exp-category" class="form-control" required>
+                <select id="exp-category" class="form-control">
                   <option value="Snacks">Snacks</option>
                   <option value="Travel">Travel</option>
                   <option value="Stationery">Stationery</option>
@@ -502,16 +450,16 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="exp-type">Need or Want *</label>
-                <select id="exp-type" class="form-control" required>
+                <select id="exp-type" class="form-control">
                   <option value="Need">Need (Essential)</option>
                   <option value="Want">Want (Optional / Leak Risk)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="exp-note">Optional Note</label>
+                <label class="form-label" for="exp-note">Note</label>
                 <input id="exp-note" class="form-control" type="text" placeholder="Optional details..." />
               </div>
-              <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+              <div style="grid-column:1/-1; display:flex; justify-content:flex-end;">
                 <button type="submit" id="exp-submit-btn" class="btn btn-green">Add Expense</button>
               </div>
             </form>
@@ -534,21 +482,12 @@
                   <option value="Need">Need Only</option>
                   <option value="Want">Want Only</option>
                 </select>
+                <button class="btn btn-red-outline btn-sm" onclick="confirmResetExpensesOnly()">Clear All Expenses</button>
               </div>
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr>
-                    <th>Expense Name</th>
-                    <th>Category</th>
-                    <th>Need / Want</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Note</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Name</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th><th>Note</th><th>Actions</th></tr></thead>
                 <tbody id="expense-tbody"></tbody>
               </table>
             </div>
@@ -564,32 +503,37 @@
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Highest Spending Day</div>
-              <div class="kpi-val" id="week-high-day" style="color:var(--red); font-size:1.2rem;">—</div>
+              <div class="kpi-val" id="week-high-day" style="color:var(--red); font-size:1.15rem;">—</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Lowest Spending Day</div>
-              <div class="kpi-val" id="week-low-day" style="color:var(--green); font-size:1.2rem;">—</div>
+              <div class="kpi-val" id="week-low-day" style="color:var(--green); font-size:1.15rem;">—</div>
             </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Weekly Budget Status</div>
+                <div class="card-sub" id="sd-weekly-sub">Set your weekly budget to monitor 7-day limits</div>
+              </div>
+              <button class="btn btn-blue btn-sm" onclick="openBudgetModal()">Set / Reset Weekly Budget</button>
+            </div>
+            <div class="progress-track"><div id="sd-weekly-bar" class="progress-fill" style="width:0%;"></div></div>
           </div>
 
           <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Daily Breakdown (Last 7 Days)</div>
-                <div class="card-sub">Automatically updates whenever expenses change</div>
-              </div>
-            </div>
-            <div id="sevenday-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+            <div class="card-header"><div class="card-title">Daily Breakdown (Last 7 Days)</div></div>
+            <div id="sevenday-list" style="display:flex; flex-direction:column; gap:10px;"></div>
           </div>
         </section>
 
-        <!-- 4. EXPENSE LEAK DETECTION -->
+        <!-- 4. LEAK DETECTION -->
         <section id="tab-leak" class="tab-section hidden">
           <div id="leak-warning-banner" class="alert-box alert-red hidden">
             <strong>⚠️ High Expense Leak Detected (Score ≥ 40):</strong>
             <span id="leak-warning-text"></span>
           </div>
-
           <div class="grid-3">
             <div class="kpi-card">
               <div class="kpi-label">Spending Leak Score</div>
@@ -599,42 +543,29 @@
             <div class="kpi-card">
               <div class="kpi-label">Unnecessary (Want) Spending</div>
               <div class="kpi-val" id="leak-want-val" style="color:var(--amber);">₹0</div>
-              <div class="kpi-hint" id="leak-want-pct">0% of total expenses</div>
+              <div class="kpi-hint" id="leak-want-pct">0% of total</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Highest Spending Category</div>
-              <div class="kpi-val" id="leak-top-cat" style="font-size:1.25rem;">None</div>
+              <div class="kpi-val" id="leak-top-cat" style="font-size:1.2rem;">None</div>
               <div class="kpi-hint" id="leak-top-cat-amt">₹0 spent</div>
             </div>
           </div>
-
           <div class="grid-2">
             <div class="card">
               <div class="card-header"><div class="card-title">Need vs. Want Analysis</div></div>
               <div class="chart-box"><canvas id="leak-need-want-chart"></canvas></div>
             </div>
             <div class="card">
-              <div class="card-header"><div class="card-title">Personalized Leak Reduction Suggestions</div></div>
+              <div class="card-header"><div class="card-title">Leak Reduction Suggestions</div></div>
               <div id="leak-suggestions-list"></div>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header"><div class="card-title">Transparent Leak Score Formula (0–100 Scale)</div></div>
-            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:10px;">
-              Your score is calculated deterministically from your actual recorded expenses (never random):
-            </p>
-            <ul style="padding-left:20px; font-size:0.86rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
-              <li><strong>Want Spending Ratio (up to 50 pts):</strong> <code>(Want Spending ÷ Total Spending) × 50</code></li>
-              <li><strong>Budget Pressure Ratio (up to 30 pts):</strong> <code>min(30, (Total Spending ÷ Total Budget) × 30)</code></li>
-              <li><strong>Single-Category Concentration (up to 20 pts):</strong> <code>(Highest Category Spending ÷ Total Spending) × 20</code></li>
-            </ul>
           </div>
         </section>
 
         <!-- 5. SAVINGS GOALS -->
         <section id="tab-goals" class="tab-section hidden">
-          <div class="card" style="margin-bottom:20px;">
+          <div class="card" style="margin-bottom:18px;">
             <div class="card-header">
               <div class="card-title" id="goal-form-title">Create New Savings Goal</div>
               <button id="cancel-goal-edit-btn" class="btn btn-ghost btn-sm hidden" onclick="resetGoalForm()">Cancel Edit</button>
@@ -643,7 +574,7 @@
               <input type="hidden" id="goal-id" />
               <div class="form-group">
                 <label class="form-label" for="goal-name">Goal Name *</label>
-                <input id="goal-name" class="form-control" type="text" placeholder="e.g., College Fest / Laptop Fund" required />
+                <input id="goal-name" class="form-control" type="text" placeholder="e.g., College Fest Fund" required />
               </div>
               <div class="form-group">
                 <label class="form-label" for="goal-target">Target Amount (₹) *</label>
@@ -653,16 +584,15 @@
                 <label class="form-label" for="goal-date">Target Date *</label>
                 <input id="goal-date" class="form-control" type="date" required />
               </div>
-              <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+              <div style="grid-column:1/-1; display:flex; justify-content:flex-end;">
                 <button type="submit" id="goal-submit-btn" class="btn btn-green">Create Goal</button>
               </div>
             </form>
           </div>
-
           <div id="goals-grid" class="grid-2"></div>
         </section>
 
-        <!-- 6. EXPENSE CALENDAR -->
+        <!-- 6. CALENDAR -->
         <section id="tab-calendar" class="tab-section hidden">
           <div class="grid-2">
             <div class="card">
@@ -676,12 +606,11 @@
                 <div class="cal-head">Wed</div><div class="cal-head">Thu</div><div class="cal-head">Fri</div><div class="cal-head">Sat</div>
               </div>
               <div id="cal-days-grid" class="cal-grid"></div>
-              <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.86rem;">
+              <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.85rem;">
                 <span style="color:var(--text-secondary);">Monthly Total:</span>
                 <strong id="cal-month-total" style="color:var(--green);">₹0</strong>
               </div>
             </div>
-
             <div class="card">
               <div class="card-header">
                 <div>
@@ -697,36 +626,31 @@
 
         <!-- 7. ACHIEVEMENTS -->
         <section id="tab-achievements" class="tab-section hidden">
-          <div class="card" style="margin-bottom:18px;">
-            <div class="card-title">Student Financial Milestones</div>
-            <div class="card-sub">Badges unlock automatically when your real expense and savings records satisfy each condition.</div>
-          </div>
           <div id="achievements-grid" class="grid-2"></div>
         </section>
 
         <!-- 8. REPORTS -->
         <section id="tab-reports" class="tab-section hidden">
-          <div class="card" style="margin-bottom:20px;">
+          <div class="card" style="margin-bottom:18px;">
             <div class="card-header">
               <div>
                 <div class="card-title">Financial Reports & Exports</div>
-                <div class="card-sub">Generated live from your stored records</div>
+                <div class="card-sub">Export your records before resetting a week or month</div>
               </div>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <button class="btn btn-green btn-sm" onclick="downloadCSVReport()">Download Expenses (.CSV)</button>
-                <button class="btn btn-blue btn-sm" onclick="downloadSummaryReport()">Download Full Summary (.TXT)</button>
+                <button class="btn btn-blue btn-sm" onclick="downloadSummaryReport()">Download Summary (.TXT)</button>
               </div>
             </div>
             <div id="reports-summary-boxes" class="grid-3" style="margin-bottom:0;"></div>
           </div>
-
           <div class="grid-2">
             <div class="card">
-              <div class="card-header"><div class="card-title">Category-Wise Expense Report</div></div>
+              <div class="card-header"><div class="card-title">Category-Wise Report</div></div>
               <div class="chart-box"><canvas id="rep-cat-chart"></canvas></div>
             </div>
             <div class="card">
-              <div class="card-header"><div class="card-title">Need vs. Want & Savings Report</div></div>
+              <div class="card-header"><div class="card-title">Need vs. Want & Savings</div></div>
               <div class="chart-box"><canvas id="rep-nw-chart"></canvas></div>
             </div>
           </div>
@@ -737,29 +661,27 @@
           <div class="grid-2">
             <div class="card">
               <div class="card-header"><div class="card-title">C Backend REST API Connection</div></div>
-              <div class="form-group" style="margin-bottom:14px;">
+              <div class="form-group" style="margin-bottom:12px;">
                 <label class="form-label" for="api-url-input">C Server Base URL</label>
                 <input id="api-url-input" class="form-control" type="text" value="http://localhost:8080" />
               </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
                 <button class="btn btn-blue" onclick="testCBackend(true)">Test Connection</button>
-                <button class="btn btn-green" onclick="syncToCBackend(true)">Push Data to C Server</button>
+                <button class="btn btn-green" onclick="syncToCBackend(true)">Push to C Server</button>
                 <button class="btn btn-ghost" onclick="loadFromCBackend(true)">Load from C Server</button>
               </div>
-              <div id="c-server-status-box" class="alert-box alert-blue">
-                Status: Ready to connect to <code>server.c</code> on port 8080.
-              </div>
+              <div id="c-server-status-box" class="alert-box alert-blue">Status: Ready to connect on port 8080.</div>
             </div>
-
             <div class="card">
-              <div class="card-header"><div class="card-title">Profile & Data Management</div></div>
-              <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">
-                Manage your active local profile or update your monthly budget.
+              <div class="card-header"><div class="card-title">Budget Reset & Profile Management</div></div>
+              <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:14px;">
+                Start a fresh week/month by clearing expenses and setting a new budget, or switch student profiles.
               </p>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="btn btn-blue" onclick="openBudgetModal()">Edit Monthly Budget</button>
+                <button class="btn btn-blue" onclick="openBudgetModal()">Set / Reset Budget</button>
+                <button class="btn btn-amber" onclick="confirmResetExpensesOnly()">Clear All Expenses</button>
                 <button class="btn btn-ghost" onclick="switchToWelcome()">Switch Profile</button>
-                <button class="btn btn-red-outline" onclick="confirmDeleteCurrentProfile()">Delete Current Profile</button>
+                <button class="btn btn-red-outline" onclick="confirmDeleteCurrentProfile()">Delete Profile</button>
               </div>
             </div>
           </div>
@@ -769,21 +691,41 @@
     </div>
   </div>
 
-  <!-- BUDGET MODAL -->
+  <!-- BUDGET & RESET MODAL -->
   <div id="budget-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="card-header">
-        <div class="card-title">Set Total Budget</div>
+        <div class="card-title">Set or Reset Budget</div>
         <button class="btn btn-ghost btn-sm" onclick="closeModal('budget-modal')">✕</button>
       </div>
       <form id="budget-form" class="form-group">
-        <label class="form-label" for="budget-amount-input">Monthly / Period Budget (₹)</label>
-        <input id="budget-amount-input" class="form-control" type="number" step="0.01" min="0" required />
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+        <label class="form-label" for="budget-amount-input">Total / Monthly Budget (₹) *</label>
+        <input id="budget-amount-input" class="form-control" type="number" step="0.01" min="0" placeholder="e.g., 10000" required />
+
+        <label class="form-label" for="weekly-budget-input" style="margin-top:10px;">Weekly Budget (₹) (Optional)</label>
+        <input id="weekly-budget-input" class="form-control" type="number" step="0.01" min="0" placeholder="e.g., 1000" />
+
+        <div style="margin-top:14px; padding:10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:0.78rem; color:var(--text-secondary);">
+          <strong>Tip:</strong> Click <em>Save Budget Only</em> to keep existing expenses, or click <em>Reset Expenses & Set Budget</em> to clear previous expenses to ₹0 and start fresh.
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:14px;">
           <button type="button" class="btn btn-ghost" onclick="closeModal('budget-modal')">Cancel</button>
-          <button type="submit" class="btn btn-green">Save Budget</button>
+          <button type="button" class="btn btn-amber" onclick="handleResetAndSetBudget()">Reset Expenses & Set Budget</button>
+          <button type="submit" class="btn btn-green">Save Budget Only</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ALERTS MODAL -->
+  <div id="alerts-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">🔔 Active Spending & Leak Alerts</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('alerts-modal')">✕</button>
+      </div>
+      <div id="alerts-modal-list"></div>
     </div>
   </div>
 
@@ -791,7 +733,7 @@
   <div id="goal-tx-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="card-header">
-        <div class="card-title" id="goal-tx-title">Add Money to Savings</div>
+        <div class="card-title" id="goal-tx-title">Add Money</div>
         <button class="btn btn-ghost btn-sm" onclick="closeModal('goal-tx-modal')">✕</button>
       </div>
       <form id="goal-tx-form" class="form-group">
@@ -810,13 +752,11 @@
   <!-- CONFIRMATION MODAL -->
   <div id="confirm-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <div class="card-header">
-        <div class="card-title" id="confirm-title">Confirm Action</div>
-      </div>
-      <p id="confirm-message" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:18px;"></p>
+      <div class="card-header"><div class="card-title" id="confirm-title">Confirm Action</div></div>
+      <p id="confirm-message" style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;"></p>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="btn btn-ghost" onclick="closeModal('confirm-modal')">Cancel</button>
-        <button id="confirm-ok-btn" class="btn btn-red-outline">Delete</button>
+        <button id="confirm-ok-btn" class="btn btn-red-outline">Confirm</button>
       </div>
     </div>
   </div>
@@ -828,13 +768,7 @@
     const CATEGORIES = ['Snacks', 'Travel', 'Stationery', 'Drinks', 'Other'];
     const CAT_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899'];
 
-    let appState = {
-      profiles: {},
-      activeProfile: null,
-      apiUrl: 'http://localhost:8080'
-    };
-
-    let cBackendOnline = false;
+    let appState = { profiles: {}, activeProfile: null, apiUrl: 'http://localhost:8080' };
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let selectedCalDate = getTodayStr();
@@ -847,16 +781,15 @@
     }
 
     function formatINR(num) {
-      const val = Number(num) || 0;
-      return '₹' + val.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      return '₹' + (Number(num) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
     }
 
-    function showToast(msg) {
+    function showToast(msg, isAlert = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.remove('hidden');
+      el.className = isAlert ? 'toast toast-alert' : 'toast';
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('hidden'), 3000);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3500);
     }
 
     function loadLocalState() {
@@ -870,9 +803,7 @@
             appState.apiUrl = parsed.apiUrl || 'http://localhost:8080';
           }
         }
-      } catch (e) {
-        console.error('Error reading localStorage:', e);
-      }
+      } catch (e) {}
       document.getElementById('api-url-input').value = appState.apiUrl;
     }
 
@@ -883,19 +814,16 @@
 
     function getActiveData() {
       if (!appState.activeProfile || !appState.profiles[appState.activeProfile]) return null;
-      return appState.profiles[appState.activeProfile];
+      const p = appState.profiles[appState.activeProfile];
+      if (typeof p.weeklyBudget === 'undefined') p.weeklyBudget = 0;
+      return p;
     }
 
     function ensureProfile(name) {
       const clean = name.trim();
       if (!clean) return null;
       if (!appState.profiles[clean]) {
-        appState.profiles[clean] = {
-          name: clean,
-          budget: 0,
-          expenses: [],
-          goals: []
-        };
+        appState.profiles[clean] = { name: clean, budget: 0, weeklyBudget: 0, expenses: [], goals: [] };
       }
       appState.activeProfile = clean;
       saveState();
@@ -911,19 +839,16 @@
       try {
         const res = await fetch(url + '/health');
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        cBackendOnline = true;
         document.getElementById('backend-dot').classList.add('online');
         document.getElementById('backend-label').textContent = 'C Backend Connected';
         box.className = 'alert-box alert-green';
-        box.textContent = 'Connected to C REST Server at ' + url + ' (' + (data.backend || 'OK') + ').';
+        box.textContent = 'Connected to C REST Server at ' + url + '.';
         if (notify) showToast('Connected to C Backend!');
       } catch (err) {
-        cBackendOnline = false;
         document.getElementById('backend-dot').classList.remove('online');
         document.getElementById('backend-label').textContent = 'Local Storage Mode';
         box.className = 'alert-box alert-amber';
-        box.textContent = 'C Server not reachable at ' + url + '. Start server.exe in VS Code to enable C file persistence.';
+        box.textContent = 'C Server offline at ' + url + ' — using browser LocalStorage.';
         if (notify) showToast('C Server offline — using LocalStorage');
       }
     }
@@ -934,20 +859,16 @@
         const res = await fetch(url + '/api', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            activeProfile: appState.activeProfile,
-            profiles: appState.profiles
-          })
+          body: JSON.stringify({ activeProfile: appState.activeProfile, profiles: appState.profiles })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const result = await res.json();
-        cBackendOnline = true;
         document.getElementById('backend-dot').classList.add('online');
         document.getElementById('backend-label').textContent = 'C Backend Connected';
         const box = document.getElementById('c-server-status-box');
         if (box) {
           box.className = 'alert-box alert-green';
-          box.textContent = 'Synced to student_data.json via C Backend | C Leak Score: ' + result.leakScore + '/100 (' + result.spendingStatus + ')';
+          box.textContent = 'Synced to student_data.json | C Leak Score: ' + result.leakScore + '/100 (' + result.spendingStatus + ')';
         }
         if (notify) showToast('Synced data to C Backend!');
       } catch (e) {
@@ -963,64 +884,48 @@
         const data = await res.json();
         if (data && data.profiles && Object.keys(data.profiles).length > 0) {
           appState.profiles = data.profiles;
-          if (data.activeProfile && appState.profiles[data.activeProfile]) {
-            appState.activeProfile = data.activeProfile;
-          } else {
-            appState.activeProfile = Object.keys(appState.profiles)[0];
-          }
+          appState.activeProfile = (data.activeProfile && appState.profiles[data.activeProfile])
+            ? data.activeProfile : Object.keys(appState.profiles)[0];
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           renderAll();
           if (notify) showToast('Loaded records from C Backend!');
         } else if (notify) {
-          showToast('C Backend file is currently empty');
+          showToast('C Backend file is empty');
         }
       } catch (e) {
         if (notify) showToast('Failed to load from C Server');
       }
     }
 
-    /* Core Analytics Calculations */
+    /* Metrics & Alerts */
     function computeMetrics(profile) {
       const expenses = profile.expenses || [];
       const budget = Number(profile.budget) || 0;
+      const weeklyBudget = Number(profile.weeklyBudget) || 0;
       const totalSpent = expenses.reduce((s, e) => s + Number(e.amount), 0);
       const remaining = budget - totalSpent;
       const pctUsed = budget > 0 ? (totalSpent / budget) * 100 : 0;
 
-      let status = 'NORMAL';
-      let statusDesc = 'Within comfortable budget range';
+      let status = 'NORMAL', statusDesc = 'Within comfortable budget range';
       if (budget > 0) {
-        if (totalSpent > budget) {
-          status = 'OVERSPENT';
-          statusDesc = 'Expenses exceeded your budget';
-        } else if ((remaining / budget) <= 0.20) {
-          status = 'CAUTION';
-          statusDesc = '20% or less of your budget remains';
-        }
+        if (totalSpent > budget) { status = 'OVERSPENT'; statusDesc = 'Expenses exceeded your budget'; }
+        else if ((remaining / budget) <= 0.20) { status = 'CAUTION'; statusDesc = '20% or less of budget remains'; }
       } else if (totalSpent > 0) {
-        status = 'CAUTION';
-        statusDesc = 'Set a budget to track remaining limit';
+        status = 'CAUTION'; statusDesc = 'Set a budget to track remaining limit';
       }
 
       const catTotals = {};
       CATEGORIES.forEach(c => catTotals[c] = 0);
-      let needSpent = 0;
-      let wantSpent = 0;
-
+      let needSpent = 0, wantSpent = 0;
       expenses.forEach(e => {
         const amt = Number(e.amount);
         catTotals[e.category] = (catTotals[e.category] || 0) + amt;
-        if (e.type === 'Want') wantSpent += amt;
-        else needSpent += amt;
+        if (e.type === 'Want') wantSpent += amt; else needSpent += amt;
       });
 
-      let topCategory = 'None';
-      let topCategoryAmt = 0;
+      let topCategory = 'None', topCategoryAmt = 0;
       CATEGORIES.forEach(c => {
-        if (catTotals[c] > topCategoryAmt) {
-          topCategoryAmt = catTotals[c];
-          topCategory = c;
-        }
+        if (catTotals[c] > topCategoryAmt) { topCategoryAmt = catTotals[c]; topCategory = c; }
       });
 
       let leakScore = 0;
@@ -1031,7 +936,6 @@
         leakScore = Math.min(100, Math.max(0, Math.round(wantPts + catPts + budgetPts)));
       }
 
-      // Last 7 days
       const last7 = [];
       for (let i = 6; i >= 0; i--) {
         const d = new Date();
@@ -1042,22 +946,49 @@
         const dayTotal = dayExps.reduce((s, e) => s + Number(e.amount), 0);
         const dayCats = {};
         dayExps.forEach(e => { dayCats[e.category] = (dayCats[e.category] || 0) + Number(e.amount); });
-        last7.push({ date: ds, label, total: dayTotal, cats: dayCats, count: dayExps.length });
+        last7.push({ date: ds, label, total: dayTotal, cats: dayCats });
       }
 
       const weeklyTotal = last7.reduce((s, d) => s + d.total, 0);
+      const weeklyPct = weeklyBudget > 0 ? (weeklyTotal / weeklyBudget) * 100 : 0;
       const activeDays = last7.filter(d => d.total > 0);
-      let highDay = activeDays.length ? activeDays.reduce((a, b) => a.total >= b.total ? a : b) : null;
-      let lowDay = activeDays.length ? activeDays.reduce((a, b) => a.total <= b.total ? a : b) : null;
+      const highDay = activeDays.length ? activeDays.reduce((a, b) => a.total >= b.total ? a : b) : null;
+      const lowDay = activeDays.length ? activeDays.reduce((a, b) => a.total <= b.total ? a : b) : null;
 
       return {
-        budget, totalSpent, remaining, pctUsed, status, statusDesc,
+        budget, weeklyBudget, totalSpent, remaining, pctUsed, status, statusDesc,
         catTotals, needSpent, wantSpent, topCategory, topCategoryAmt,
-        leakScore, last7, weeklyTotal, highDay, lowDay
+        leakScore, last7, weeklyTotal, weeklyPct, highDay, lowDay
       };
     }
 
-    /* Welcome & Profile Switching */
+    function generateSmartAlerts(profile, m) {
+      const list = [];
+      if (m.status === 'OVERSPENT') {
+        list.push({ type: 'red', urgent: true, text: `Monthly Budget Exceeded: Overspent by ${formatINR(Math.abs(m.remaining))}.` });
+      } else if (m.budget > 0 && m.status === 'CAUTION') {
+        list.push({ type: 'amber', urgent: true, text: `Monthly Budget Low: Only ${formatINR(m.remaining)} remaining.` });
+      }
+      if (m.weeklyBudget > 0) {
+        if (m.weeklyTotal > m.weeklyBudget) {
+          list.push({ type: 'red', urgent: true, text: `Weekly Budget Exceeded: Spent ${formatINR(m.weeklyTotal)} of ${formatINR(m.weeklyBudget)} weekly limit.` });
+        } else if (m.weeklyPct >= 80) {
+          list.push({ type: 'amber', urgent: true, text: `Weekly Budget Warning: ${m.weeklyPct.toFixed(0)}% of your ${formatINR(m.weeklyBudget)} weekly budget is used.` });
+        }
+      }
+      if (m.leakScore >= 40) {
+        list.push({ type: 'red', urgent: true, text: `High Expense Leak Alert: Leak Score is ${m.leakScore}/100. Review Want purchases in ${m.topCategory}.` });
+      }
+      if (m.totalSpent > 0 && (m.wantSpent / m.totalSpent) > 0.4) {
+        list.push({ type: 'amber', urgent: false, text: `High Want Spending: ${((m.wantSpent / m.totalSpent) * 100).toFixed(0)}% of expenses are optional Wants (${formatINR(m.wantSpent)}).` });
+      }
+      if (list.length === 0) {
+        list.push({ type: 'green', urgent: false, text: profile.expenses.length ? 'Healthy Habits: Spending is within budget with low leak risk.' : 'Welcome! Set your budget and add your first expense.' });
+      }
+      return list;
+    }
+
+    /* Welcome & Navigation */
     function renderWelcome() {
       const names = Object.keys(appState.profiles);
       const wrap = document.getElementById('existing-profiles-wrap');
@@ -1070,11 +1001,7 @@
           btn.type = 'button';
           btn.className = 'profile-chip';
           btn.textContent = '👤 ' + name;
-          btn.onclick = () => {
-            appState.activeProfile = name;
-            saveState();
-            enterApp();
-          };
+          btn.onclick = () => { appState.activeProfile = name; saveState(); enterApp(); };
           chips.appendChild(btn);
         });
       } else {
@@ -1109,12 +1036,9 @@
 
     document.getElementById('switch-profile-btn').addEventListener('click', switchToWelcome);
 
-    /* Navigation */
     function switchTab(tabId) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
       const target = document.getElementById('tab-' + tabId);
       if (target) target.classList.remove('hidden');
       const activeBtn = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
@@ -1123,39 +1047,80 @@
       renderAll();
     }
 
-    document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
 
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('open');
-    });
-
-    /* Budget Modal */
+    /* Budget & Reset Modal */
     function openBudgetModal() {
       const profile = getActiveData();
       document.getElementById('budget-amount-input').value = profile.budget || '';
+      document.getElementById('weekly-budget-input').value = profile.weeklyBudget || '';
       document.getElementById('budget-modal').classList.remove('hidden');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     document.getElementById('budget-form').addEventListener('submit', e => {
       e.preventDefault();
-      const val = parseFloat(document.getElementById('budget-amount-input').value);
-      if (isNaN(val) || val < 0) {
-        showToast('Enter a valid non-negative budget');
+      const totalVal = parseFloat(document.getElementById('budget-amount-input').value);
+      const weekRaw = document.getElementById('weekly-budget-input').value;
+      const weekVal = weekRaw === '' ? 0 : parseFloat(weekRaw);
+
+      if (isNaN(totalVal) || totalVal < 0 || isNaN(weekVal) || weekVal < 0) {
+        showToast('Enter valid non-negative budget amounts');
         return;
       }
       const profile = getActiveData();
-      profile.budget = val;
+      profile.budget = totalVal;
+      profile.weeklyBudget = weekVal;
       saveState();
       closeModal('budget-modal');
       renderAll();
-      showToast('Budget updated to ' + formatINR(val));
+      showToast('Budget updated (existing expenses kept)');
     });
+
+    function handleResetAndSetBudget() {
+      const totalVal = parseFloat(document.getElementById('budget-amount-input').value);
+      const weekRaw = document.getElementById('weekly-budget-input').value;
+      const weekVal = weekRaw === '' ? 0 : parseFloat(weekRaw);
+
+      if (isNaN(totalVal) || totalVal < 0 || isNaN(weekVal) || weekVal < 0) {
+        showToast('Enter a valid new budget amount first');
+        return;
+      }
+      openConfirm(
+        'Reset Expenses & Set New Budget',
+        `This will clear all previous expenses back to ₹0 spent and set your new budget to ${formatINR(totalVal)}${weekVal > 0 ? ' (Weekly: ' + formatINR(weekVal) + ')' : ''}. Continue?`,
+        () => {
+          const profile = getActiveData();
+          profile.expenses = [];
+          profile.budget = totalVal;
+          profile.weeklyBudget = weekVal;
+          saveState();
+          closeModal('budget-modal');
+          renderAll();
+          showToast('Reset complete! Starting fresh with ' + formatINR(totalVal));
+        }
+      );
+    }
+
+    function confirmResetExpensesOnly() {
+      openConfirm('Clear All Expenses', 'Remove all recorded expenses and reset Total Spent to ₹0? Your budget limits will stay unchanged.', () => {
+        const profile = getActiveData();
+        profile.expenses = [];
+        saveState();
+        renderAll();
+        showToast('All expenses cleared');
+      });
+    }
+
+    function openAlertsModal() {
+      const profile = getActiveData();
+      const alerts = generateSmartAlerts(profile, computeMetrics(profile));
+      document.getElementById('alerts-modal-list').innerHTML = alerts
+        .map(a => `<div class="alert-box alert-${a.type}"><div>${a.text}</div></div>`).join('');
+      document.getElementById('alerts-modal').classList.remove('hidden');
+    }
 
     /* Expense CRUD */
     document.getElementById('expense-form').addEventListener('submit', e => {
@@ -1169,33 +1134,34 @@
       const note = document.getElementById('exp-note').value.trim();
 
       if (!name || isNaN(amount) || amount <= 0 || !date) {
-        showToast('Please enter a valid expense name, date, and positive amount');
+        showToast('Enter valid expense details');
         return;
       }
 
       const profile = getActiveData();
       if (id) {
         const idx = profile.expenses.findIndex(x => x.id === id);
-        if (idx !== -1) {
-          profile.expenses[idx] = { id, name, amount, category, date, type, note };
-          showToast('Expense updated');
-        }
+        if (idx !== -1) profile.expenses[idx] = { id, name, amount, category, date, type, note };
       } else {
         profile.expenses.push({
           id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name, amount, category, date, type, note
         });
-        showToast('Expense added');
       }
 
       saveState();
       resetExpenseForm();
       renderAll();
+
+      const m = computeMetrics(profile);
+      if (m.status === 'OVERSPENT') showToast('⚠️ Alert: Total budget exceeded!', true);
+      else if (m.weeklyBudget > 0 && m.weeklyTotal > m.weeklyBudget) showToast('⚠️ Alert: Weekly budget exceeded!', true);
+      else if (m.leakScore >= 40) showToast('⚠️ Alert: High Leak Score (' + m.leakScore + '/100)!', true);
+      else showToast(id ? 'Expense updated' : 'Expense added');
     });
 
     function editExpense(id) {
-      const profile = getActiveData();
-      const item = profile.expenses.find(x => x.id === id);
+      const item = getActiveData().expenses.find(x => x.id === id);
       if (!item) return;
       switchTab('tracker');
       document.getElementById('exp-id').value = item.id;
@@ -1222,7 +1188,7 @@
     }
 
     function deleteExpense(id) {
-      openConfirm('Delete Expense', 'Are you sure you want to delete this expense record?', () => {
+      openConfirm('Delete Expense', 'Delete this expense record?', () => {
         const profile = getActiveData();
         profile.expenses = profile.expenses.filter(x => x.id !== id);
         saveState();
@@ -1231,41 +1197,26 @@
       });
     }
 
-    /* Savings Goals CRUD */
+    /* Savings Goals */
     document.getElementById('goal-form').addEventListener('submit', e => {
       e.preventDefault();
       const id = document.getElementById('goal-id').value;
       const name = document.getElementById('goal-name').value.trim();
       const target = parseFloat(document.getElementById('goal-target').value);
       const targetDate = document.getElementById('goal-date').value;
-
-      if (!name || isNaN(target) || target <= 0 || !targetDate) {
-        showToast('Enter valid goal details');
-        return;
-      }
+      if (!name || isNaN(target) || target <= 0 || !targetDate) return;
 
       const profile = getActiveData();
       if (id) {
         const g = profile.goals.find(x => x.id === id);
-        if (g) {
-          g.name = name;
-          g.target = target;
-          g.targetDate = targetDate;
-          showToast('Savings goal updated');
-        }
+        if (g) { g.name = name; g.target = target; g.targetDate = targetDate; }
       } else {
-        profile.goals.push({
-          id: 'goal_' + Date.now(),
-          name,
-          target,
-          saved: 0,
-          targetDate
-        });
-        showToast('Savings goal created');
+        profile.goals.push({ id: 'goal_' + Date.now(), name, target, saved: 0, targetDate });
       }
       saveState();
       resetGoalForm();
       renderAll();
+      showToast(id ? 'Goal updated' : 'Goal created');
     });
 
     function editGoal(id) {
@@ -1291,7 +1242,7 @@
     }
 
     function deleteGoal(id) {
-      openConfirm('Delete Savings Goal', 'Delete this savings goal permanently?', () => {
+      openConfirm('Delete Goal', 'Delete this savings goal?', () => {
         const profile = getActiveData();
         profile.goals = profile.goals.filter(x => x.id !== id);
         saveState();
@@ -1304,7 +1255,7 @@
       document.getElementById('goal-tx-id').value = id;
       document.getElementById('goal-tx-mode').value = mode;
       document.getElementById('goal-tx-amount').value = '';
-      document.getElementById('goal-tx-title').textContent = mode === 'add' ? 'Add Money to Savings' : 'Withdraw Money from Savings';
+      document.getElementById('goal-tx-title').textContent = mode === 'add' ? 'Add Money to Savings' : 'Withdraw Money';
       document.getElementById('goal-tx-modal').classList.remove('hidden');
     }
 
@@ -1313,29 +1264,20 @@
       const id = document.getElementById('goal-tx-id').value;
       const mode = document.getElementById('goal-tx-mode').value;
       const amt = parseFloat(document.getElementById('goal-tx-amount').value);
-      if (isNaN(amt) || amt <= 0) {
-        showToast('Enter a positive amount');
-        return;
-      }
       const g = getActiveData().goals.find(x => x.id === id);
-      if (!g) return;
-      if (mode === 'add') {
-        g.saved = Number(g.saved) + amt;
-        showToast('Added ' + formatINR(amt) + ' to ' + g.name);
-      } else {
-        if (amt > g.saved) {
-          showToast('Cannot withdraw more than saved amount');
-          return;
-        }
+      if (!g || isNaN(amt) || amt <= 0) return;
+      if (mode === 'add') g.saved = Number(g.saved) + amt;
+      else {
+        if (amt > g.saved) { showToast('Insufficient saved balance'); return; }
         g.saved = Number(g.saved) - amt;
-        showToast('Withdrew ' + formatINR(amt) + ' from ' + g.name);
       }
       saveState();
       closeModal('goal-tx-modal');
       renderAll();
+      showToast('Savings updated');
     });
 
-    /* Confirmation Helper */
+    /* Confirm Helper */
     function openConfirm(title, message, onOk) {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
@@ -1351,17 +1293,12 @@
 
     function confirmDeleteCurrentProfile() {
       const name = appState.activeProfile;
-      openConfirm('Delete Profile', `Delete profile "${name}" and all its expense & savings records?`, () => {
+      openConfirm('Delete Profile', `Delete profile "${name}" and all its data?`, () => {
         delete appState.profiles[name];
-        const remaining = Object.keys(appState.profiles);
-        appState.activeProfile = remaining.length ? remaining[0] : null;
+        const rem = Object.keys(appState.profiles);
+        appState.activeProfile = rem.length ? rem[0] : null;
         saveState();
-        if (appState.activeProfile) {
-          enterApp();
-        } else {
-          switchToWelcome();
-        }
-        showToast('Profile deleted');
+        if (appState.activeProfile) enterApp(); else switchToWelcome();
       });
     }
 
@@ -1370,26 +1307,35 @@
       const profile = getActiveData();
       if (!profile) return;
       const m = computeMetrics(profile);
+      const alerts = generateSmartAlerts(profile, m);
 
-      renderDashboard(profile, m);
-      renderExpenseTable();
-      renderSevenDay(m);
-      renderLeakDetection(m);
-      renderGoals(profile);
-      renderCalendar(profile);
-      renderAchievements(profile, m);
-      renderReports(profile, m);
-    }
+      // Topbar Bell
+      const urgentAlerts = alerts.filter(a => a.urgent);
+      const bellBtn = document.getElementById('alerts-bell-btn');
+      const countBadge = document.getElementById('alerts-count-badge');
+      if (urgentAlerts.length > 0) {
+        bellBtn.classList.add('has-danger');
+        countBadge.classList.remove('hidden');
+        countBadge.textContent = urgentAlerts.length;
+      } else {
+        bellBtn.classList.remove('has-danger');
+        countBadge.classList.add('hidden');
+      }
 
-    function renderDashboard(profile, m) {
+      // Dashboard Top Urgent Banner
+      document.getElementById('dash-top-alerts').innerHTML = urgentAlerts
+        .map(a => `<div class="alert-box alert-${a.type}"><strong>🔔 Alert:</strong> <span>${a.text}</span></div>`).join('');
+
+      // Dashboard KPIs
       document.getElementById('dash-budget').textContent = formatINR(m.budget);
+      document.getElementById('dash-weekly-hint').textContent = m.weeklyBudget > 0 ? 'Weekly Budget: ' + formatINR(m.weeklyBudget) : 'Weekly Budget: Not set';
       document.getElementById('dash-spent').textContent = formatINR(m.totalSpent);
-      document.getElementById('dash-exp-count').textContent = profile.expenses.length + ' transaction(s) recorded';
+      document.getElementById('dash-exp-count').textContent = profile.expenses.length + ' transaction(s)';
 
       const remEl = document.getElementById('dash-remaining');
       remEl.textContent = formatINR(m.remaining);
       remEl.style.color = m.remaining < 0 ? 'var(--red)' : 'var(--green)';
-      document.getElementById('dash-pct-used').textContent = m.budget > 0 ? m.pctUsed.toFixed(1) + '% of budget used' : 'No budget set';
+      document.getElementById('dash-pct-used').textContent = m.budget > 0 ? m.pctUsed.toFixed(1) + '% used' : 'No budget set';
 
       const scoreEl = document.getElementById('dash-leak-score');
       scoreEl.textContent = m.leakScore + ' / 100';
@@ -1400,119 +1346,78 @@
       document.getElementById('dash-status-badge').innerHTML = `<span class="badge ${badgeClass}">${m.status}</span>`;
       document.getElementById('dash-status-desc').textContent = m.statusDesc;
 
+      // Monthly & Weekly Bars
       const bar = document.getElementById('dash-budget-bar');
-      const clampedPct = Math.min(100, Math.max(0, m.pctUsed));
-      bar.style.width = clampedPct + '%';
+      bar.style.width = Math.min(100, Math.max(0, m.pctUsed)) + '%';
       bar.className = 'progress-fill ' + (m.status === 'OVERSPENT' ? 'red' : (m.status === 'CAUTION' ? 'amber' : ''));
       document.getElementById('budget-bar-sub').textContent = m.budget > 0
-        ? `${formatINR(m.totalSpent)} spent of ${formatINR(m.budget)} (${m.pctUsed.toFixed(1)}%)`
-        : 'Click "Edit Budget" to set your spending limit';
+        ? `${formatINR(m.totalSpent)} of ${formatINR(m.budget)} (${m.pctUsed.toFixed(1)}%)` : 'Click "Edit / Reset" to set budget';
 
-      // Alerts
-      const alerts = generateSmartAlerts(profile, m);
-      const alertBox = document.getElementById('dash-alerts-list');
-      alertBox.innerHTML = alerts.map(a => `<div class="alert-box alert-${a.type}"><div>${a.text}</div></div>`).join('');
+      const wBar = document.getElementById('dash-weekly-bar');
+      wBar.style.width = Math.min(100, Math.max(0, m.weeklyPct)) + '%';
+      wBar.className = 'progress-fill ' + (m.weeklyBudget > 0 && m.weeklyTotal > m.weeklyBudget ? 'red' : (m.weeklyPct >= 80 ? 'amber' : ''));
+      document.getElementById('weekly-bar-sub').textContent = m.weeklyBudget > 0
+        ? `${formatINR(m.weeklyTotal)} of ${formatINR(m.weeklyBudget)} weekly limit (${m.weeklyPct.toFixed(1)}%)`
+        : `7-day total: ${formatINR(m.weeklyTotal)} (No weekly limit set)`;
 
-      // Savings summary
+      document.getElementById('dash-alerts-list').innerHTML = alerts.map(a => `<div class="alert-box alert-${a.type}"><div>${a.text}</div></div>`).join('');
+
       const savBox = document.getElementById('dash-savings-summary');
-      if (!profile.goals.length) {
-        savBox.innerHTML = '<p style="color:var(--text-secondary); font-size:0.86rem;">No savings goals yet. Create a goal to start tracking actual deposits.</p>';
-      } else {
-        savBox.innerHTML = profile.goals.slice(0, 3).map(g => {
-          const pct = Math.min(100, (g.saved / g.target) * 100);
-          return `<div style="margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
-              <strong>${escapeHtml(g.name)}</strong>
-              <span>${formatINR(g.saved)} / ${formatINR(g.target)} (${pct.toFixed(0)}%)</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-          </div>`;
-        }).join('');
-      }
+      savBox.innerHTML = !profile.goals.length
+        ? '<p style="color:var(--text-secondary); font-size:0.85rem;">No savings goals yet.</p>'
+        : profile.goals.slice(0, 3).map(g => {
+            const pct = Math.min(100, (g.saved / g.target) * 100);
+            return `<div style="margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:4px;">
+                <strong>${escapeHtml(g.name)}</strong><span>${formatINR(g.saved)} / ${formatINR(g.target)}</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>`;
+          }).join('');
 
-      // Recent expenses
       const recent = [...profile.expenses].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-      const tbody = document.getElementById('dash-recent-tbody');
-      if (!recent.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No expenses recorded yet.</td></tr>';
-      } else {
-        tbody.innerHTML = recent.map(e => `
-          <tr>
-            <td><strong>${escapeHtml(e.name)}</strong></td>
-            <td>${escapeHtml(e.category)}</td>
-            <td><span class="badge ${e.type === 'Want' ? 'badge-amber' : 'badge-blue'}">${e.type}</span></td>
-            <td><strong>${formatINR(e.amount)}</strong></td>
-            <td>${e.date}</td>
-          </tr>`).join('');
-      }
+      document.getElementById('dash-recent-tbody').innerHTML = !recent.length
+        ? '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No expenses recorded yet.</td></tr>'
+        : recent.map(e => `<tr><td><strong>${escapeHtml(e.name)}</strong></td><td>${e.category}</td><td><span class="badge ${e.type === 'Want' ? 'badge-amber' : 'badge-blue'}">${e.type}</span></td><td><strong>${formatINR(e.amount)}</strong></td><td>${e.date}</td></tr>`).join('');
 
       renderChart('dash-cat-chart', 'doughnut', {
         labels: CATEGORIES,
         datasets: [{ data: CATEGORIES.map(c => m.catTotals[c]), backgroundColor: CAT_COLORS, borderWidth: 0 }]
       });
-
       renderChart('dash-week-chart', 'bar', {
         labels: m.last7.map(d => d.label),
         datasets: [{ label: 'Daily Spent (₹)', data: m.last7.map(d => d.total), backgroundColor: '#3b82f6', borderRadius: 6 }]
       });
-    }
 
-    function generateSmartAlerts(profile, m) {
-      const list = [];
-      if (profile.expenses.length === 0) {
-        list.push({ type: 'blue', text: 'Welcome! Add your first daily expense in the Expense Tracker to activate live insights.' });
-        return list;
-      }
-      if (m.status === 'OVERSPENT') {
-        list.push({ type: 'red', text: `Budget Exceeded: You have overspent your budget by ${formatINR(Math.abs(m.remaining))}.` });
-      } else if (m.status === 'CAUTION') {
-        list.push({ type: 'amber', text: `Budget Nearly Exhausted: Only ${formatINR(m.remaining)} remaining.` });
-      }
-      if (m.totalSpent > 0 && (m.wantSpent / m.totalSpent) > 0.4) {
-        list.push({ type: 'amber', text: `High Want Spending: ${((m.wantSpent / m.totalSpent) * 100).toFixed(0)}% of your spending is on non-essential Wants (${formatINR(m.wantSpent)}).` });
-      }
-      if (m.totalSpent > 0 && m.topCategoryAmt / m.totalSpent > 0.4) {
-        list.push({ type: 'amber', text: `Category Concentration: ${m.topCategory} accounts for ${((m.topCategoryAmt / m.totalSpent) * 100).toFixed(0)}% of total expenses.` });
-      }
-      const completedGoals = profile.goals.filter(g => g.saved >= g.target).length;
-      if (completedGoals > 0) {
-        list.push({ type: 'green', text: `Savings Milestone: You have completed ${completedGoals} savings goal(s)!` });
-      }
-      if (list.length === 0) {
-        list.push({ type: 'green', text: 'Healthy Habits: Your spending is balanced and within budget.' });
-      }
-      return list;
+      renderExpenseTable();
+      renderSevenDay(m);
+      renderLeakDetection(m);
+      renderGoals(profile);
+      renderCalendar(profile);
+      renderAchievements(profile, m);
+      renderReports(profile, m);
     }
 
     function renderExpenseTable() {
       const profile = getActiveData();
       const catFilter = document.getElementById('filter-category').value;
       const typeFilter = document.getElementById('filter-type').value;
-
       let rows = [...profile.expenses].sort((a, b) => b.date.localeCompare(a.date));
       if (catFilter !== 'ALL') rows = rows.filter(e => e.category === catFilter);
       if (typeFilter !== 'ALL') rows = rows.filter(e => e.type === typeFilter);
 
-      const tbody = document.getElementById('expense-tbody');
-      if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No matching expenses found.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = rows.map(e => `
-        <tr>
-          <td><strong>${escapeHtml(e.name)}</strong></td>
-          <td>${escapeHtml(e.category)}</td>
-          <td><span class="badge ${e.type === 'Want' ? 'badge-amber' : 'badge-blue'}">${e.type}</span></td>
-          <td><strong>${formatINR(e.amount)}</strong></td>
-          <td>${e.date}</td>
-          <td style="color:var(--text-secondary); font-size:0.82rem;">${escapeHtml(e.note || '—')}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn btn-blue btn-sm" onclick="editExpense('${e.id}')">Edit</button>
-            <button class="btn btn-red-outline btn-sm" onclick="deleteExpense('${e.id}')">Delete</button>
-          </td>
-        </tr>
-      `).join('');
+      document.getElementById('expense-tbody').innerHTML = !rows.length
+        ? '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No matching expenses.</td></tr>'
+        : rows.map(e => `<tr>
+            <td><strong>${escapeHtml(e.name)}</strong></td><td>${e.category}</td>
+            <td><span class="badge ${e.type === 'Want' ? 'badge-amber' : 'badge-blue'}">${e.type}</span></td>
+            <td><strong>${formatINR(e.amount)}</strong></td><td>${e.date}</td>
+            <td style="color:var(--text-secondary); font-size:0.8rem;">${escapeHtml(e.note || '—')}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-blue btn-sm" onclick="editExpense('${e.id}')">Edit</button>
+              <button class="btn btn-red-outline btn-sm" onclick="deleteExpense('${e.id}')">Delete</button>
+            </td>
+          </tr>`).join('');
     }
 
     function renderSevenDay(m) {
@@ -1520,17 +1425,20 @@
       document.getElementById('week-high-day').textContent = m.highDay ? `${m.highDay.label} (${formatINR(m.highDay.total)})` : 'No spending';
       document.getElementById('week-low-day').textContent = m.lowDay ? `${m.lowDay.label} (${formatINR(m.lowDay.total)})` : 'No spending';
 
-      const container = document.getElementById('sevenday-list');
-      container.innerHTML = m.last7.map(day => {
-        const catBadges = Object.keys(day.cats).length
+      const sdBar = document.getElementById('sd-weekly-bar');
+      sdBar.style.width = Math.min(100, Math.max(0, m.weeklyPct)) + '%';
+      sdBar.className = 'progress-fill ' + (m.weeklyBudget > 0 && m.weeklyTotal > m.weeklyBudget ? 'red' : (m.weeklyPct >= 80 ? 'amber' : ''));
+      document.getElementById('sd-weekly-sub').textContent = m.weeklyBudget > 0
+        ? `Spent ${formatINR(m.weeklyTotal)} of ${formatINR(m.weeklyBudget)} weekly budget (${m.weeklyPct.toFixed(1)}%)`
+        : 'Click "Set / Reset Weekly Budget" to set a 7-day spending cap';
+
+      document.getElementById('sevenday-list').innerHTML = m.last7.map(day => {
+        const badges = Object.keys(day.cats).length
           ? Object.entries(day.cats).map(([c, v]) => `<span class="badge badge-blue" style="margin-right:6px;">${c}: ${formatINR(v)}</span>`).join('')
-          : '<span style="color:var(--text-muted); font-size:0.82rem;">No expenses recorded</span>';
-        return `<div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">${day.label} <span style="color:var(--text-muted); font-weight:400;">(${day.date})</span></div>
-            <div>${catBadges}</div>
-          </div>
-          <div style="font-size:1.05rem; font-weight:800; color:${day.total > 0 ? 'var(--text-primary)' : 'var(--text-muted)'};">${formatINR(day.total)}</div>
+          : '<span style="color:var(--text-muted); font-size:0.8rem;">No expenses</span>';
+        return `<div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div><div style="font-weight:700; font-size:0.88rem; margin-bottom:4px;">${day.label} <span style="color:var(--text-muted); font-weight:400;">(${day.date})</span></div><div>${badges}</div></div>
+          <div style="font-weight:800;">${formatINR(day.total)}</div>
         </div>`;
       }).join('');
     }
@@ -1539,43 +1447,27 @@
       const banner = document.getElementById('leak-warning-banner');
       if (m.leakScore >= 40) {
         banner.classList.remove('hidden');
-        document.getElementById('leak-warning-text').textContent =
-          `Your leak score is ${m.leakScore}/100. Review your Want purchases and ${m.topCategory} spending below.`;
-      } else {
-        banner.classList.add('hidden');
-      }
+        document.getElementById('leak-warning-text').textContent = `Leak Score is ${m.leakScore}/100. Trim Want items in ${m.topCategory}.`;
+      } else banner.classList.add('hidden');
 
       document.getElementById('leak-score-val').textContent = m.leakScore + ' / 100';
       document.getElementById('leak-score-status').textContent = m.leakScore >= 40 ? 'Action needed (≥ 40)' : 'Healthy control (< 40)';
       document.getElementById('leak-want-val').textContent = formatINR(m.wantSpent);
-      document.getElementById('leak-want-pct').textContent = m.totalSpent > 0
-        ? ((m.wantSpent / m.totalSpent) * 100).toFixed(1) + '% of total spending'
-        : '0% of total spending';
-
+      document.getElementById('leak-want-pct').textContent = m.totalSpent > 0 ? ((m.wantSpent / m.totalSpent) * 100).toFixed(1) + '% of total' : '0%';
       document.getElementById('leak-top-cat').textContent = m.topCategory;
       document.getElementById('leak-top-cat-amt').textContent = formatINR(m.topCategoryAmt) + ' spent';
 
-      const sugList = document.getElementById('leak-suggestions-list');
-      if (m.totalSpent === 0) {
-        sugList.innerHTML = '<p style="color:var(--text-secondary); font-size:0.86rem;">Add expenses to generate personalized leak reduction recommendations.</p>';
-      } else {
+      const sug = document.getElementById('leak-suggestions-list');
+      if (m.totalSpent === 0) sug.innerHTML = '<p style="color:var(--text-secondary); font-size:0.85rem;">Add expenses to see suggestions.</p>';
+      else {
         const items = [];
-        if (m.topCategory !== 'None' && m.topCategoryAmt > 0) {
-          const save10 = m.topCategoryAmt * 0.10;
-          items.push(`<div class="alert-box alert-blue"><div><strong>Trim ${m.topCategory} by 10%:</strong> Cutting ${m.topCategory} spending from ${formatINR(m.topCategoryAmt)} by 10% saves <strong>${formatINR(save10)}</strong> immediately.</div></div>`);
-        }
-        if (m.wantSpent > 0) {
-          const saveWant = m.wantSpent * 0.20;
-          items.push(`<div class="alert-box alert-amber"><div><strong>Reduce Impulse Wants:</strong> You spent ${formatINR(m.wantSpent)} on Wants. Cutting 20% of Want items frees up <strong>${formatINR(saveWant)}</strong> for your savings goals.</div></div>`);
-        }
-        if (items.length === 0) {
-          items.push(`<div class="alert-box alert-green"><div>All recorded expenses are marked as essential Needs. Great discipline!</div></div>`);
-        }
-        sugList.innerHTML = items.join('');
+        if (m.topCategoryAmt > 0) items.push(`<div class="alert-box alert-blue"><div><strong>Trim ${m.topCategory} by 10%:</strong> Saves <strong>${formatINR(m.topCategoryAmt * 0.1)}</strong> immediately.</div></div>`);
+        if (m.wantSpent > 0) items.push(`<div class="alert-box alert-amber"><div><strong>Cut 20% of Wants:</strong> Frees up <strong>${formatINR(m.wantSpent * 0.2)}</strong> for savings.</div></div>`);
+        sug.innerHTML = items.join('') || '<div class="alert-box alert-green"><div>All expenses are essential Needs.</div></div>';
       }
 
       renderChart('leak-need-want-chart', 'pie', {
-        labels: ['Essential Needs', 'Optional Wants (Leak Risk)'],
+        labels: ['Essential Needs', 'Optional Wants'],
         datasets: [{ data: [m.needSpent, m.wantSpent], backgroundColor: ['#3b82f6', '#f59e0b'], borderWidth: 0 }]
       });
     }
@@ -1583,38 +1475,20 @@
     function renderGoals(profile) {
       const grid = document.getElementById('goals-grid');
       if (!profile.goals.length) {
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No savings goals created yet. Use the form above to add your first goal.</div>';
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">No savings goals created yet.</div>';
         return;
       }
-
       grid.innerHTML = profile.goals.map(g => {
         const pct = Math.min(100, (g.saved / g.target) * 100);
-        const rem = Math.max(0, g.target - g.saved);
-        const completed = g.saved >= g.target;
         return `<div class="card">
           <div class="card-header">
-            <div>
-              <div class="card-title">${escapeHtml(g.name)} ${completed ? '<span class="badge badge-green">COMPLETED</span>' : ''}</div>
-              <div class="card-sub">Target Date: ${g.targetDate}</div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-blue btn-sm" onclick="editGoal('${g.id}')">Edit</button>
-              <button class="btn btn-red-outline btn-sm" onclick="deleteGoal('${g.id}')">Delete</button>
-            </div>
+            <div><div class="card-title">${escapeHtml(g.name)} ${g.saved >= g.target ? '<span class="badge badge-green">COMPLETED</span>' : ''}</div><div class="card-sub">Target: ${g.targetDate}</div></div>
+            <div style="display:flex; gap:6px;"><button class="btn btn-blue btn-sm" onclick="editGoal('${g.id}')">Edit</button><button class="btn btn-red-outline btn-sm" onclick="deleteGoal('${g.id}')">Delete</button></div>
           </div>
-
-          <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;">
-            <span>Saved: <strong style="color:var(--green);">${formatINR(g.saved)}</strong></span>
-            <span>Target: <strong>${formatINR(g.target)}</strong></span>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <span>Saved: <strong style="color:var(--green);">${formatINR(g.saved)}</strong></span><span>Target: <strong>${formatINR(g.target)}</strong></span>
           </div>
-          <div class="progress-track" style="margin-bottom:8px;">
-            <div class="progress-fill" style="width:${pct}%"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">
-            <span>Progress: <strong>${pct.toFixed(1)}%</strong></span>
-            <span>Remaining to save: <strong>${formatINR(rem)}</strong></span>
-          </div>
-
+          <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-green btn-sm" style="flex:1;" onclick="openGoalTx('${g.id}', 'add')">+ Add Money</button>
             <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGoalTx('${g.id}', 'withdraw')">- Withdraw</button>
@@ -1631,153 +1505,79 @@
     }
 
     function renderCalendar(profile) {
-      const monthName = new Date(calYear, calMonth, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-      document.getElementById('cal-month-label').textContent = monthName;
-
+      document.getElementById('cal-month-label').textContent = new Date(calYear, calMonth, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
       const firstDay = new Date(calYear, calMonth, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const prefix = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-';
+      const monthExps = profile.expenses.filter(e => e.date.startsWith(prefix));
+      document.getElementById('cal-month-total').textContent = formatINR(monthExps.reduce((s, e) => s + Number(e.amount), 0));
 
-      const monthExpenses = profile.expenses.filter(e => e.date.startsWith(prefix));
-      const monthTotal = monthExpenses.reduce((s, e) => s + Number(e.amount), 0);
-      document.getElementById('cal-month-total').textContent = formatINR(monthTotal);
-
-      const grid = document.getElementById('cal-days-grid');
       let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += '<div class="cal-cell empty"></div>';
-      }
+      for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = prefix + String(d).padStart(2, '0');
-        const dayTotal = monthExpenses.filter(e => e.date === ds).reduce((s, e) => s + Number(e.amount), 0);
-        const cls = ['cal-cell', dayTotal > 0 ? 'has-exp' : '', ds === selectedCalDate ? 'selected' : ''].join(' ');
-        html += `<div class="${cls}" onclick="selectCalDate('${ds}')">
-          <div class="cal-day-num">${d}</div>
-          <div class="cal-amt">${dayTotal > 0 ? formatINR(dayTotal) : ''}</div>
+        const dayTotal = monthExps.filter(e => e.date === ds).reduce((s, e) => s + Number(e.amount), 0);
+        html += `<div class="cal-cell ${dayTotal > 0 ? 'has-exp' : ''} ${ds === selectedCalDate ? 'selected' : ''}" onclick="selectCalDate('${ds}')">
+          <div class="cal-day-num">${d}</div><div class="cal-amt">${dayTotal > 0 ? formatINR(dayTotal) : ''}</div>
         </div>`;
       }
-      grid.innerHTML = html;
+      document.getElementById('cal-days-grid').innerHTML = html;
 
-      // Selected date panel
       document.getElementById('cal-selected-title').textContent = 'Expenses on ' + selectedCalDate;
-      const selExps = profile.expenses.filter(e => e.date === selectedCalDate);
-      const selTotal = selExps.reduce((s, e) => s + Number(e.amount), 0);
-      document.getElementById('cal-selected-total').textContent = 'Daily Total: ' + formatINR(selTotal);
-
-      const list = document.getElementById('cal-selected-list');
-      if (!selExps.length) {
-        list.innerHTML = '<p style="color:var(--text-muted); font-size:0.86rem;">No expenses recorded on this date.</p>';
-      } else {
-        list.innerHTML = selExps.map(e => `
-          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-weight:700; font-size:0.88rem;">${escapeHtml(e.name)}</div>
-              <div style="font-size:0.78rem; color:var(--text-secondary);">${e.category} • ${e.type}</div>
-            </div>
+      const sel = profile.expenses.filter(e => e.date === selectedCalDate);
+      document.getElementById('cal-selected-total').textContent = 'Daily Total: ' + formatINR(sel.reduce((s, e) => s + Number(e.amount), 0));
+      document.getElementById('cal-selected-list').innerHTML = !sel.length
+        ? '<p style="color:var(--text-muted); font-size:0.85rem;">No expenses on this date.</p>'
+        : sel.map(e => `<div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between;">
+            <div><strong>${escapeHtml(e.name)}</strong><div style="font-size:0.76rem; color:var(--text-secondary);">${e.category} • ${e.type}</div></div>
             <strong>${formatINR(e.amount)}</strong>
           </div>`).join('');
-      }
     }
 
-    function selectCalDate(ds) {
-      selectedCalDate = ds;
-      renderCalendar(getActiveData());
-    }
-
-    function addExpenseForSelectedDate() {
-      switchTab('tracker');
-      document.getElementById('exp-date').value = selectedCalDate;
-      document.getElementById('exp-name').focus();
-    }
+    function selectCalDate(ds) { selectedCalDate = ds; renderCalendar(getActiveData()); }
+    function addExpenseForSelectedDate() { switchTab('tracker'); document.getElementById('exp-date').value = selectedCalDate; document.getElementById('exp-name').focus(); }
 
     function renderAchievements(profile, m) {
       const uniqueDates = new Set(profile.expenses.map(e => e.date)).size;
       const completedGoals = profile.goals.filter(g => g.saved >= g.target).length;
       const totalSaved = profile.goals.reduce((s, g) => s + Number(g.saved), 0);
-
       const badges = [
-        {
-          icon: '🚀', title: 'First Expense',
-          desc: 'Record your very first expense in the tracker.',
-          unlocked: profile.expenses.length >= 1
-        },
-        {
-          icon: '🛡️', title: 'Budget Controller',
-          desc: 'Set a budget, track expenses, and stay within your limit.',
-          unlocked: m.budget > 0 && profile.expenses.length >= 1 && m.totalSpent <= m.budget
-        },
-        {
-          icon: '🎯', title: 'Smart Saver',
-          desc: 'Complete at least one savings goal 100%.',
-          unlocked: completedGoals >= 1
-        },
-        {
-          icon: '📅', title: 'Expense Tracker',
-          desc: 'Log expenses across at least 3 different dates.',
-          unlocked: uniqueDates >= 3
-        },
-        {
-          icon: '🧠', title: 'Spending Awareness',
-          desc: 'Record 3+ expenses while keeping Leak Score under 40.',
-          unlocked: profile.expenses.length >= 3 && m.leakScore < 40
-        },
-        {
-          icon: '🏆', title: 'Savings Champion',
-          desc: 'Accumulate ₹1,000 or more in actual goal savings.',
-          unlocked: totalSaved >= 1000
-        }
+        { icon: '🚀', title: 'First Expense', desc: 'Record your first expense.', unlocked: profile.expenses.length >= 1 },
+        { icon: '🛡️', title: 'Budget Controller', desc: 'Stay within your set budget.', unlocked: m.budget > 0 && profile.expenses.length >= 1 && m.totalSpent <= m.budget },
+        { icon: '🎯', title: 'Smart Saver', desc: 'Complete 1 savings goal.', unlocked: completedGoals >= 1 },
+        { icon: '📅', title: 'Expense Tracker', desc: 'Log expenses on 3+ different dates.', unlocked: uniqueDates >= 3 },
+        { icon: '🧠', title: 'Spending Awareness', desc: '3+ expenses with Leak Score under 40.', unlocked: profile.expenses.length >= 3 && m.leakScore < 40 },
+        { icon: '🏆', title: 'Savings Champion', desc: 'Save ₹1,000 or more across goals.', unlocked: totalSaved >= 1000 }
       ];
-
       document.getElementById('achievements-grid').innerHTML = badges.map(b => `
         <div class="ach-card ${b.unlocked ? '' : 'locked'}">
           <div class="ach-icon">${b.icon}</div>
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-              <strong>${b.title}</strong>
-              <span class="badge ${b.unlocked ? 'badge-green' : 'badge-blue'}">${b.unlocked ? 'UNLOCKED' : 'LOCKED'}</span>
-            </div>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">${b.desc}</p>
-          </div>
+          <div><div style="display:flex; gap:8px; margin-bottom:4px;"><strong>${b.title}</strong><span class="badge ${b.unlocked ? 'badge-green' : 'badge-blue'}">${b.unlocked ? 'UNLOCKED' : 'LOCKED'}</span></div>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">${b.desc}</p></div>
         </div>`).join('');
     }
 
     function renderReports(profile, m) {
       const totalSaved = profile.goals.reduce((s, g) => s + Number(g.saved), 0);
       document.getElementById('reports-summary-boxes').innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">Weekly Total (7 Days)</div>
-          <div class="kpi-val">${formatINR(m.weeklyTotal)}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Need vs. Want Split</div>
-          <div class="kpi-val" style="font-size:1.1rem;">${formatINR(m.needSpent)} / ${formatINR(m.wantSpent)}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Total Goal Savings</div>
-          <div class="kpi-val" style="color:var(--green);">${formatINR(totalSaved)}</div>
-        </div>`;
-
+        <div class="kpi-card"><div class="kpi-label">Weekly Total (7 Days)</div><div class="kpi-val">${formatINR(m.weeklyTotal)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Need vs. Want</div><div class="kpi-val" style="font-size:1.1rem;">${formatINR(m.needSpent)} / ${formatINR(m.wantSpent)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Goal Savings</div><div class="kpi-val" style="color:var(--green);">${formatINR(totalSaved)}</div></div>`;
       renderChart('rep-cat-chart', 'bar', {
         labels: CATEGORIES,
         datasets: [{ label: 'Category Total (₹)', data: CATEGORIES.map(c => m.catTotals[c]), backgroundColor: CAT_COLORS, borderRadius: 6 }]
       });
-
       renderChart('rep-nw-chart', 'doughnut', {
-        labels: ['Needs', 'Wants', 'Actual Savings'],
+        labels: ['Needs', 'Wants', 'Savings'],
         datasets: [{ data: [m.needSpent, m.wantSpent, totalSaved], backgroundColor: ['#3b82f6', '#f59e0b', '#10b981'], borderWidth: 0 }]
       });
     }
 
     function downloadCSVReport() {
       const profile = getActiveData();
-      if (!profile.expenses.length) {
-        showToast('No expenses to export');
-        return;
-      }
+      if (!profile.expenses.length) { showToast('No expenses to export'); return; }
       const lines = ['Name,Category,Type,Amount,Date,Note'];
-      profile.expenses.forEach(e => {
-        lines.push(`"${e.name.replace(/"/g, '""')}","${e.category}","${e.type}",${e.amount},"${e.date}","${(e.note || '').replace(/"/g, '""')}"`);
-      });
+      profile.expenses.forEach(e => lines.push(`"${e.name.replace(/"/g, '""')}","${e.category}","${e.type}",${e.amount},"${e.date}","${(e.note || '').replace(/"/g, '""')}"`));
       triggerDownload(profile.name + '_expenses.csv', lines.join('\n'), 'text/csv');
     }
 
@@ -1785,30 +1585,19 @@
       const profile = getActiveData();
       const m = computeMetrics(profile);
       const text = [
-        'STUDENT EXPENSE LEAK DETECTOR - REPORT',
-        'Student: ' + profile.name,
-        'Generated: ' + new Date().toLocaleString(),
-        '----------------------------------------',
-        'Total Budget: ' + formatINR(m.budget),
-        'Total Expenses: ' + formatINR(m.totalSpent),
-        'Remaining Balance: ' + formatINR(m.remaining),
-        'Spending Status: ' + m.status,
-        'Leak Score: ' + m.leakScore + ' / 100',
-        'Highest Category: ' + m.topCategory + ' (' + formatINR(m.topCategoryAmt) + ')',
-        'Need Spending: ' + formatINR(m.needSpent),
-        'Want Spending: ' + formatINR(m.wantSpent),
-        'Last 7 Days Total: ' + formatINR(m.weeklyTotal)
+        'STUDENT EXPENSE LEAK DETECTOR - REPORT', 'Student: ' + profile.name, 'Generated: ' + new Date().toLocaleString(),
+        '----------------------------------------', 'Total Budget: ' + formatINR(m.budget), 'Weekly Budget: ' + formatINR(m.weeklyBudget),
+        'Total Expenses: ' + formatINR(m.totalSpent), 'Remaining Balance: ' + formatINR(m.remaining),
+        'Leak Score: ' + m.leakScore + ' / 100', 'Top Category: ' + m.topCategory
       ].join('\n');
-      triggerDownload(profile.name + '_summary_report.txt', text, 'text/plain');
+      triggerDownload(profile.name + '_summary.txt', text, 'text/plain');
     }
 
     function triggerDownload(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
+      a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
 
@@ -1818,15 +1607,11 @@
       if (!canvas) return;
       if (charts[canvasId]) charts[canvasId].destroy();
       charts[canvasId] = new Chart(canvas, {
-        type,
-        data,
+        type, data,
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
-          },
-          scales: (type === 'bar') ? {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#94a3b8', font: { size: 11 } } } },
+          scales: type === 'bar' ? {
             x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
             y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
           } : {}
@@ -1835,19 +1620,13 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    /* Boot */
     loadLocalState();
     testCBackend(false);
-    if (appState.activeProfile && appState.profiles[appState.activeProfile]) {
-      enterApp();
-    } else {
-      renderWelcome();
-    }
+    if (appState.activeProfile && appState.profiles[appState.activeProfile]) enterApp();
+    else renderWelcome();
   </script>
 </body>
 </html>
